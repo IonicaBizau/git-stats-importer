@@ -23,7 +23,7 @@ Logger.config.delete = {
 // Create options and add them
 var findReposOpt = new Clp.Option(["f", "find-repos"], "If this option is provided, the importer will search for repositories in the provided path (recursively).", "path", process.cwd())
   , deleteOpt = new Clp.Option(["d", "delete"], "Delete the commits from selected repositories.")
-  , emailOpt = new Clp.Option(["e", "emails"], "Comma separated emails you want to include in the import process. By default it's the $GIT_AUTHOR_EMAIL value.", "emails", process.env.GIT_AUTHOR_EMAIL)
+  , emailOpt = new Clp.Option(["e", "emails"], "Comma separated emails you want to include in the import process. By default it's the $GIT_AUTHOR_EMAIL value or the `emails` field from the git-stats config file (~/.git-stats-config.js).", "emails", process.env.GIT_AUTHOR_EMAIL)
   , parser = new Clp({
         name: "Git Stats Importer"
       , version: Package.version
@@ -39,9 +39,8 @@ var findReposOpt = new Clp.Option(["f", "find-repos"], "If this option is provid
     }, [findReposOpt, deleteOpt, emailOpt])
   ;
 
-if (!emailOpt.value) {
-    return Logger.log(new Error("Cannot find any emails. Specify them using -e"));
-} else {
+// If no emails are provided, the `emails` field from the git-stats config file is used
+if (emailOpt.value) {
     emailOpt.value = emailOpt.value.split(",").map(function (c) {
         return c.trim();
     });

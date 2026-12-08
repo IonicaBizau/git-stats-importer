@@ -50,7 +50,7 @@
     "ul": "^5.0.0"
   },
   "blah": {
-    "description": "This tool imports commits into the [`git-stats`](https://github.com/IonicaBizau/git-stats) commit history. If you like to import all your commits from BitBucket and GitHub, check out the [Repository Downloader project](https://github.com/IonicaBizau/repository-downloader)."
+    "description": "This tool imports commits into the [`git-stats`](https://github.com/IonicaBizau/git-stats) commit history. If you like to import all your commits from BitBucket and GitHub, check out the [Repository Downloader project](https://github.com/IonicaBizau/repository-downloader).\n\nThe emails are taken from the `--emails` option, the `$GIT_AUTHOR_EMAIL` environment variable or, if neither is set, from the `emails` field of the `git-stats` config file (`~/.git-stats-config.js`), which is a JavaScript module:\n\n```js\nmodule.exports = {\n    emails: [\"alice@example.com\", \"bob@example.com\"]\n};\n```"
   },
   "files": [
     "bin/",
