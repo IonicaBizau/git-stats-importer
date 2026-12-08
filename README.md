@@ -10,6 +10,14 @@
 
 This tool imports commits into the [`git-stats`](https://github.com/IonicaBizau/git-stats) commit history. If you like to import all your commits from BitBucket and GitHub, check out the [Repository Downloader project](https://github.com/IonicaBizau/repository-downloader).
 
+The emails are taken from the `--emails` option, the `$GIT_AUTHOR_EMAIL` environment variable or, if neither is set, from the `emails` field of the `git-stats` config file (`~/.git-stats-config.js`), which is a JavaScript module:
+
+```js
+module.exports = {
+    emails: ["alice@example.com", "bob@example.com"]
+};
+```
+
 ## :cloud: Installation
 
 You can install the package globally and use it as a command line tool:
@@ -35,7 +43,9 @@ Options:
   -d, --delete             Delete the commits from selected repositories.
   -e, --emails <emails>    Comma separated emails you want to include in the
                            import process. By default it's the
-                           $GIT_AUTHOR_EMAIL value.
+                           $GIT_AUTHOR_EMAIL value or the `emails` field from
+                           the git-stats config file
+                           (~/.git-stats-config.js).
   -h, --help               Displays this help.
   -v, --version            Displays version information.
 
